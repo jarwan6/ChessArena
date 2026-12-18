@@ -1,28 +1,78 @@
 """JARWAN ARENA: local and single-player chess.
 
 Attributes:
+    ROOT (Path): Default directory containing the application.
+    DATA (Path): Configurable settings and statistics file.
+    COVER (Path): Configurable optional splash image.
+    LOG (logging.Logger): Exception and diagnostic logger.
     options (dict): Current language, time, color and display settings.
     stats (dict): Saved counts of wins, losses and draws.
+    choices (dict): Valid values for each setting.
+    load_failed (bool): Whether the saved data could not be read.
+    save_failed (bool): Whether writing the saved data failed.
+    notice (str): Latest recoverable runtime error message key.
+    W (int): Window width in pixels.
+    H (int): Window height in pixels.
+    SIZE (int): Nominal board square size.
+    BX (int): Board left coordinate.
+    BY (int): Nominal board top coordinate.
+    BG (tuple): Background color.
+    BLUE (tuple): Accent color.
+    PANEL (tuple): Panel background color.
+    WHITE (tuple): Primary text color.
+    GRAY (tuple): Secondary text color.
+    GREEN (tuple): Legal move color.
+    GOLD (tuple): Selection color.
+    RED (tuple): Error and check color.
+    THEMES (dict): Light and dark square colors by board theme.
+    SYMBOL (dict): Chess symbol by lowercase piece letter.
+    sound (pygame.mixer.Sound or None): Optional move sound.
+    screen (pygame.Surface or None): Current display surface.
+    title (pygame.font.Font or None): Heading font.
+    normal (pygame.font.Font or None): Button and interface font.
+    small (pygame.font.Font or None): Secondary text font.
+    pieces (pygame.font.Font or None): Large chess-symbol font.
+    mini (pygame.font.Font or None): Small chess-symbol font.
+    VALUES (dict): Material scores by chess piece type.
     board (chess.Board): Current chess position.
+    page (str): Active menu or game page.
+    mode (str): Local two-player or computer mode.
+    difficulty (str): Computer difficulty level.
+    human (bool): Player color, also used for board orientation.
+    selected (int or None): Selected chess square.
+    promotion (list): Available pawn promotion moves.
+    result (tuple or None): Winner and reason after the game ends.
+    job (Future or None): Current background computer search.
     history (list): Recorded moves in standard algebraic notation.
-    captures (list): Pieces captured by each move, or None.
+    captures (list): Captured piece or None for each move.
     snapshots (list): Clock values before each move.
     times (list): Remaining seconds, indexed by chess color.
-    result (tuple or None): Winner and reason after the game ends.
+    last_tick (float): Monotonic time of the last clock update.
+    animation (tuple or None): Active move, start time, pieces and origin.
+    job_started (float): Monotonic time at search submission.
+    drag (tuple or None): Dragged square, starting position and motion flag.
+    MOVE_SECONDS (float): Seconds per move animation.
+    THINK_SECONDS (float): Minimum visible computer thinking time.
 """
 
 import argparse
 import json
+import logging
 import math
 import random
 import time
+from array import array
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import chess
 import pygame
-from array import array
-from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 
+import Arena3D as scene
+from translations import LANGUAGES, TRANSLATIONS, shaped, translate
+
+LOG = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "arena_data.json"
 COVER = ROOT / "cover.png"
@@ -38,7 +88,7 @@ stats = dict.fromkeys(
     ("Wins", "Losses", "Draws", "White wins", "Black wins", "Local draws"), 0
 )
 choices = {
-    "language": ["en", "ru"],
+    "language": list(LANGUAGES),
     "minutes": [5, 10, 15],
     "color": ["White", "Black", "Random"],
     "theme": ["Cyber Blue", "Classic Green", "Royal Gold"],
@@ -46,86 +96,39 @@ choices = {
 choices.update(sound=[True, False], fullscreen=[False, True])
 
 
+load_failed = False
+save_failed = False
+notice = ""
+
+
 def load_data():
-    """Load saved settings and statistics; validate the settings."""
+    """Load saved settings and statistics; validate the settings.
+
+    Returns:
+        bool: True if data was loaded or no save exists, otherwise False.
+    """
+    global load_failed
+    load_failed = False
     try:
         saved = json.loads(DATA.read_text(encoding="utf-8"))
+        settings = saved.get("settings", {})
+        counts = saved.get("stats", {})
+        if not isinstance(settings, dict) or not isinstance(counts, dict):
+            raise ValueError("Invalid settings or statistics structure")
         for key, default in options.copy().items():
-            value = saved.get("settings", {}).get(key, default)
-            if type(value) is type(default):
+            value = settings.get(key, default)
+            if type(value) is type(default) and value in choices[key]:
                 options[key] = value
         for key in stats:
-            value = saved.get("stats", {}).get(key, 0)
+            value = counts.get(key, 0)
             if type(value) is int and value >= 0:
                 stats[key] = value
-    except (OSError, ValueError, AttributeError, TypeError):
-        pass
-    for key, values in choices.items():
-        if options[key] not in values:
-            options[key] = values[0]
-
-
-TRANSLATIONS = {
-    "JARWAN ARENA": "АРЕНА ДЖАРВАНА",
-    "Think. Plan. Win.": "Думай. Планируй. Побеждай.",
-    "SINGLE PLAYER": "ИГРА ПРОТИВ КОМПЬЮТЕРА",
-    "TWO PLAYERS": "ИГРА ВДВОЁМ",
-    "SETTINGS": "НАСТРОЙКИ",
-    "STATISTICS": "СТАТИСТИКА",
-    "EXIT": "ВЫХОД",
-    "BACK": "НАЗАД",
-    "SELECT DIFFICULTY": "ВЫБЕРИТЕ СЛОЖНОСТЬ",
-    "Easy": "Лёгкий",
-    "Medium": "Средний",
-    "Hard": "Сложный",
-    "Language": "Язык",
-    "Minutes per player": "Минут на игрока",
-    "Player color": "Цвет фигур игрока",
-    "Board theme": "Цвет доски",
-    "Sound": "Звук",
-    "Fullscreen": "Полный экран",
-    "On": "Вкл.",
-    "Off": "Выкл.",
-    "White": "Белые",
-    "Black": "Чёрные",
-    "Random": "Случайно",
-    "Cyber Blue": "Синий",
-    "Classic Green": "Зелёный",
-    "Royal Gold": "Золотой",
-    "Computer": "Компьютер",
-    "Your turn": "Ваш ход",
-    "White to move": "Ход белых",
-    "Black to move": "Ход чёрных",
-    "Computer thinking...": "Компьютер думает...",
-    "CHECK": "ШАХ",
-    "CHECKMATE": "МАТ",
-    "Time out": "Время вышло",
-    "Draw!": "Ничья!",
-    "You win!": "Вы победили!",
-    "Computer wins!": "Компьютер победил!",
-    "White wins!": "Белые победили!",
-    "Black wins!": "Чёрные победили!",
-    "Moves: {}": "Ходы: {}",
-    "MOVE HISTORY": "ИСТОРИЯ ХОДОВ",
-    "Captured by white": "Взято белыми",
-    "Captured by black": "Взято чёрными",
-    "Choose promotion": "Выберите фигуру",
-    "UNDO": "ОТМЕНИТЬ ХОД",
-    "RESTART": "НАЧАТЬ ЗАНОВО",
-    "MAIN MENU": "ГЛАВНОЕ МЕНЮ",
-    "CLAIM DRAW": "ЗАЯВИТЬ НИЧЬЮ",
-    "Wins": "Победы",
-    "Losses": "Поражения",
-    "Draws": "Ничьи",
-    "White wins": "Победы белых",
-    "Black wins": "Победы чёрных",
-    "Local draws": "Ничьи вдвоём",
-    "Win rate: {}%": "Процент побед: {}%",
-    "Data could not be saved": "Не удалось сохранить данные",
-    "Press any key or click": "Нажмите клавишу или мышь",
-    "Version 3.0": "Версия 3.0",
-}
-LANGUAGES = {"en": "English", "ru": "Русский"}
+    except FileNotFoundError:
+        return True
+    except (OSError, ValueError, AttributeError, TypeError) as error:
+        LOG.warning("Could not load %s: %s", DATA, error)
+        load_failed = True
+    return not load_failed
 
 
 def tr(key):
@@ -137,27 +140,39 @@ def tr(key):
     Returns:
         str: Translated text or the original key.
     """
-    return TRANSLATIONS.get(key, key) if options["language"] == "ru" else key
-
-
-save_failed = False
+    return translate(key, options["language"])
 
 
 def save_data():
-    """Save settings and statistics to JSON; record save errors."""
+    """Save settings and statistics using a temporary sibling file.
+
+    Returns:
+        bool: True on success, otherwise False.
+    """
     global save_failed
+    temp = None
     try:
-        temp = DATA.with_suffix(".tmp")
-        temp.write_text(
-            json.dumps(
-                {"settings": options, "stats": stats}, ensure_ascii=False
-            ),
-            encoding="utf-8",
-        )
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=DATA.parent, delete=False
+        ) as stream:
+            temp = Path(stream.name)
+            json.dump(
+                {"settings": options, "stats": stats},
+                stream,
+                ensure_ascii=False,
+            )
         temp.replace(DATA)
         save_failed = False
-    except OSError:
+    except (OSError, TypeError, ValueError) as error:
+        LOG.warning("Could not save %s: %s", DATA, error)
         save_failed = True
+    finally:
+        if temp is not None:
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError as error:
+                LOG.warning("Could not remove temporary file: %s", error)
+    return not save_failed
 
 
 W, H, SIZE, BX, BY = 1000, 660, 64, 44, 75
@@ -184,7 +199,8 @@ def display():
             (W, H),
             pygame.SCALED | pygame.FULLSCREEN if options["fullscreen"] else 0,
         )
-    except pygame.error:
+    except pygame.error as error:
+        LOG.warning("Display mode failed: %s", error)
         options["fullscreen"] = False
         screen = pygame.display.set_mode((W, H))
     pygame.display.set_caption(tr("JARWAN ARENA"))
@@ -200,10 +216,19 @@ def interface_font(size, bold=False):
     Returns:
         pygame.font.Font: Interface font.
     """
-    for name in ("tahoma", "segoeui", "arial", "dejavusans"):
+    samples = "".join(
+        shaped(value) for pair in TRANSLATIONS.values() for value in pair
+    ) + shaped(LANGUAGES["ar"])
+    sample = "".join(sorted(set(samples)))
+    for name in ("tahoma", "segoeui", "arial", "dejavusans", "notosansarabic"):
         path = pygame.font.match_font(name, bold=bold)
         if path:
-            return pygame.font.Font(path, size)
+            try:
+                font = pygame.font.Font(path, size)
+                if all(metric is not None for metric in font.metrics(sample)):
+                    return font
+            except (OSError, pygame.error) as error:
+                LOG.warning("Font %s could not be loaded: %s", name, error)
     return pygame.font.SysFont("arial", size, bold=bold)
 
 
@@ -221,7 +246,7 @@ def text(value, font, color, x, y, limit=900):
         y (int): Vertical center.
         limit (int): Maximum width in pixels.
     """
-    image = font.render(tr(value), True, color)
+    image = font.render(shaped(tr(value)), True, color)
     if image.get_width() > limit:
         image = pygame.transform.smoothscale(
             image,
@@ -258,7 +283,6 @@ def button(buttons, key, label, x, y, w=360, h=46):
 
 
 sound = None
-scene = None
 screen = None
 title = normal = small = pieces = mini = None
 
@@ -271,7 +295,8 @@ def splash():
     """
     try:
         image = pygame.image.load(str(COVER)).convert()
-    except (OSError, pygame.error):
+    except (OSError, pygame.error) as error:
+        LOG.warning("Cover unavailable: %s", error)
         return True
     scale = min(W / image.get_width(), (H - 40) / image.get_height())
     image = pygame.transform.smoothscale(
@@ -319,7 +344,12 @@ def minimax(position, depth, alpha, beta):
 
     Returns:
         int or float: Best score found.
+
+    Raises:
+        ValueError: If depth is negative.
     """
+    if depth < 0:
+        raise ValueError("Search depth must not be negative")
     outcome = position.outcome()
     if outcome:
         return (
@@ -335,8 +365,10 @@ def minimax(position, depth, alpha, beta):
         position.legal_moves, key=position.is_capture, reverse=True
     ):
         position.push(move)
-        value = minimax(position, depth - 1, alpha, beta)
-        position.pop()
+        try:
+            value = minimax(position, depth - 1, alpha, beta)
+        finally:
+            position.pop()
         if maximizing:
             best, alpha = max(best, value), max(alpha, value)
         else:
@@ -355,7 +387,12 @@ def computer_move(position, level):
 
     Returns:
         chess.Move or None: Chosen move, if available.
+
+    Raises:
+        ValueError: If the difficulty level is not supported.
     """
+    if level not in ("Easy", "Medium", "Hard"):
+        raise ValueError("Unknown difficulty level")
     moves = list(position.legal_moves)
     if not moves:
         return None
@@ -368,13 +405,15 @@ def computer_move(position, level):
     best, choice = (-math.inf if maximizing else math.inf), moves[0]
     for move in moves:
         position.push(move)
-        score = minimax(
-            position,
-            depth - 1,
-            best if maximizing else -math.inf,
-            math.inf if maximizing else best,
-        )
-        position.pop()
+        try:
+            score = minimax(
+                position,
+                depth - 1,
+                best if maximizing else -math.inf,
+                math.inf if maximizing else best,
+            )
+        finally:
+            position.pop()
         if (maximizing and score > best) or (not maximizing and score < best):
             best, choice = score, move
     return choice
@@ -387,6 +426,31 @@ history, captures, snapshots = [], [], []
 times, last_tick = [600.0, 600.0], time.monotonic()
 animation, job_started, drag = None, 0.0, None
 MOVE_SECONDS, THINK_SECONDS = 1.2, 2.0
+
+
+def computer_result(future, position):
+    """Retrieve a legal background search result or recover from failure.
+
+    Args:
+        future (Future): Completed computer search.
+        position (chess.Board): Current position, unchanged by the search.
+
+    Returns:
+        chess.Move or None: Legal move, or None if no move is possible.
+    """
+    global notice
+    try:
+        move = future.result()
+        if move is None and not any(position.legal_moves):
+            return None
+        if move not in position.legal_moves:
+            raise ValueError("Computer returned an illegal move")
+        return move
+    except Exception:
+        LOG.exception("Computer search failed")
+        notice = "Computer search failed"
+        moves = list(position.legal_moves)
+        return random.choice(moves) if moves else None
 
 
 def discard_job():
@@ -501,7 +565,10 @@ def make_move(move):
     board.push(move)
     selected, promotion = None, []
     if options["sound"] and sound:
-        sound.play()
+        try:
+            sound.play()
+        except pygame.error as error:
+            LOG.warning("Move sound unavailable: %s", error)
     outcome = board.outcome()
     if outcome:
         finish(outcome.winner, "CHECKMATE" if board.is_checkmate() else "")
@@ -949,8 +1016,15 @@ def draw_page():
             285,
         )
         button(buttons, "BACK", "BACK", 320, 555)
-    if save_failed:
-        text("Data could not be saved", small, RED, 500, 645)
+    message = (
+        "Data could not be saved"
+        if save_failed
+        else "Data could not be loaded"
+        if load_failed
+        else notice
+    )
+    if message:
+        text(message, small, RED, 500, 650, 950)
     return buttons
 
 
@@ -959,8 +1033,11 @@ def main(argv=None):
 
     Args:
         argv (list or None): Command-line arguments, or None to use sys.argv.
+
+    Returns:
+        int: Zero after normal exit, one after an unrecoverable error.
     """
-    global DATA, COVER, scene, title, normal, small, pieces, mini, sound
+    global DATA, COVER, title, normal, small, pieces, mini, sound
     global page, mode, difficulty, job, job_started, animation, drag, last_tick
     parser = argparse.ArgumentParser(description="JARWAN ARENA")
     parser.add_argument(
@@ -977,41 +1054,46 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     DATA, COVER = args.data, args.cover
-    load_data()
-    import Arena3D as scene
-
-    pygame.mixer.pre_init(22050, -16, 1, 512)
-    pygame.init()
-    display()
-    clock = pygame.time.Clock()
-    title, normal, small = (
-        interface_font(48, True),
-        interface_font(21, True),
-        interface_font(16),
-    )
-    pieces = pygame.font.SysFont("Segoe UI Symbol", 49)
-    mini = pygame.font.SysFont("Segoe UI Symbol", 22)
-    sound = None
-    if pygame.mixer.get_init():
-        rate, fmt, channels = pygame.mixer.get_init()
-        if fmt == -16:
-            samples = array(
-                "h",
-                (
-                    int(
-                        (
-                            8500 * math.sin(2 * math.pi * 185 * i / rate)
-                            + 2200 * math.sin(2 * math.pi * 820 * i / rate)
-                        )
-                        * math.exp(-65 * i / rate)
-                    )
-                    for i in range(int(rate * 0.12))
-                    for _ in range(channels)
-                ),
-            )
-            sound = pygame.mixer.Sound(buffer=samples.tobytes())
-    pool = ThreadPoolExecutor(max_workers=1)
+    pool = None
     try:
+        load_data()
+        pygame.mixer.pre_init(22050, -16, 1, 512)
+        pygame.init()
+        display()
+        clock = pygame.time.Clock()
+        title, normal, small = (
+            interface_font(48, True),
+            interface_font(21, True),
+            interface_font(16),
+        )
+        symbol_fonts = ("segoeuisymbol", "dejavusans", "notosanssymbols2")
+        pieces = pygame.font.SysFont(symbol_fonts, 49)
+        mini = pygame.font.SysFont(symbol_fonts, 22)
+        sound = None
+        try:
+            if pygame.mixer.get_init():
+                rate, fmt, channels = pygame.mixer.get_init()
+                if fmt == -16:
+                    samples = array(
+                        "h",
+                        (
+                            int(
+                                (
+                                    8500
+                                    * math.sin(2 * math.pi * 185 * i / rate)
+                                    + 2200
+                                    * math.sin(2 * math.pi * 820 * i / rate)
+                                )
+                                * math.exp(-65 * i / rate)
+                            )
+                            for i in range(int(rate * 0.12))
+                            for _ in range(channels)
+                        ),
+                    )
+                    sound = pygame.mixer.Sound(buffer=samples.tobytes())
+        except (pygame.error, OSError) as error:
+            LOG.warning("Sound initialization failed: %s", error)
+        pool = ThreadPoolExecutor(max_workers=1)
         running = splash()
         while running:
             if result is not None:
@@ -1156,17 +1238,25 @@ def main(argv=None):
                     job.done()
                     and time.monotonic() - job_started >= THINK_SECONDS
                 ):
-                    move = job.result()
+                    move = computer_result(job, board)
                     job = None
                     if move is not None:
                         start_animation(move)
             clock.tick(60)
+        return 0
+    except Exception:
+        LOG.exception("The game stopped unexpectedly")
+        return 1
     finally:
         discard_job()
-        pool.shutdown(wait=False, cancel_futures=True)
+        if pool is not None:
+            pool.shutdown(wait=False, cancel_futures=True)
         save_data()
         pygame.quit()
 
 
 if __name__ == "__main__":
-    main()
+    logging.basicConfig(
+        level=logging.WARNING, format="%(levelname)s: %(message)s"
+    )
+    raise SystemExit(main())

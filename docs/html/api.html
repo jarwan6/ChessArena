@@ -39,6 +39,50 @@
 <span id="chessarena"></span><h2>Модуль ChessArena<a class="headerlink" href="#module-ChessArena" title="Ссылка на этот заголовок">¶</a></h2>
 <p>JARWAN ARENA: local and single-player chess.</p>
 <dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.ROOT">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">ROOT</span></span><a class="headerlink" href="#ChessArena.ROOT" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Default directory containing the application.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.DATA">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">DATA</span></span><a class="headerlink" href="#ChessArena.DATA" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Configurable settings and statistics file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.COVER">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">COVER</span></span><a class="headerlink" href="#ChessArena.COVER" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Configurable optional splash image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.LOG">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">LOG</span></span><a class="headerlink" href="#ChessArena.LOG" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Exception and diagnostic logger.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>logging.Logger</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="ChessArena.options">
 <span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="#ChessArena.options" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Current language, time, color and display settings.</p>
@@ -61,12 +105,397 @@
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.choices">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">choices</span></span><a class="headerlink" href="#ChessArena.choices" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Valid values for each setting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.load_failed">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">load_failed</span></span><a class="headerlink" href="#ChessArena.load_failed" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Whether the saved data could not be read.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.save_failed">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">save_failed</span></span><a class="headerlink" href="#ChessArena.save_failed" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Whether writing the saved data failed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.notice">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">notice</span></span><a class="headerlink" href="#ChessArena.notice" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Latest recoverable runtime error message key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.W">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">W</span></span><a class="headerlink" href="#ChessArena.W" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Window width in pixels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.H">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">H</span></span><a class="headerlink" href="#ChessArena.H" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Window height in pixels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.SIZE">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">SIZE</span></span><a class="headerlink" href="#ChessArena.SIZE" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Nominal board square size.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.BX">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">BX</span></span><a class="headerlink" href="#ChessArena.BX" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Board left coordinate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.BY">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">BY</span></span><a class="headerlink" href="#ChessArena.BY" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Nominal board top coordinate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.BG">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">BG</span></span><a class="headerlink" href="#ChessArena.BG" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Background color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.BLUE">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">BLUE</span></span><a class="headerlink" href="#ChessArena.BLUE" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Accent color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.PANEL">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">PANEL</span></span><a class="headerlink" href="#ChessArena.PANEL" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Panel background color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.WHITE">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">WHITE</span></span><a class="headerlink" href="#ChessArena.WHITE" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Primary text color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.GRAY">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">GRAY</span></span><a class="headerlink" href="#ChessArena.GRAY" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Secondary text color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.GREEN">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">GREEN</span></span><a class="headerlink" href="#ChessArena.GREEN" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Legal move color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.GOLD">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">GOLD</span></span><a class="headerlink" href="#ChessArena.GOLD" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Selection color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.RED">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">RED</span></span><a class="headerlink" href="#ChessArena.RED" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Error and check color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.THEMES">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">THEMES</span></span><a class="headerlink" href="#ChessArena.THEMES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Light and dark square colors by board theme.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.SYMBOL">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">SYMBOL</span></span><a class="headerlink" href="#ChessArena.SYMBOL" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Chess symbol by lowercase piece letter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.sound">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">sound</span></span><a class="headerlink" href="#ChessArena.sound" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Optional move sound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.mixer.Sound or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.screen">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">screen</span></span><a class="headerlink" href="#ChessArena.screen" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Current display surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Surface or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.title">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#ChessArena.title" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Heading font.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font.Font or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.normal">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">normal</span></span><a class="headerlink" href="#ChessArena.normal" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Button and interface font.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font.Font or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.small">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">small</span></span><a class="headerlink" href="#ChessArena.small" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Secondary text font.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font.Font or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.pieces">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">pieces</span></span><a class="headerlink" href="#ChessArena.pieces" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Large chess-symbol font.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font.Font or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.mini">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">mini</span></span><a class="headerlink" href="#ChessArena.mini" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Small chess-symbol font.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font.Font or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.VALUES">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">VALUES</span></span><a class="headerlink" href="#ChessArena.VALUES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Material scores by chess piece type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="ChessArena.board">
 <span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">board</span></span><a class="headerlink" href="#ChessArena.board" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Current chess position.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>chess.Board</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.page">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">page</span></span><a class="headerlink" href="#ChessArena.page" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Active menu or game page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.mode">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">mode</span></span><a class="headerlink" href="#ChessArena.mode" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Local two-player or computer mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.difficulty">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">difficulty</span></span><a class="headerlink" href="#ChessArena.difficulty" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Computer difficulty level.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.human">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">human</span></span><a class="headerlink" href="#ChessArena.human" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Player color, also used for board orientation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.selected">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">selected</span></span><a class="headerlink" href="#ChessArena.selected" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Selected chess square.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.promotion">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">promotion</span></span><a class="headerlink" href="#ChessArena.promotion" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Available pawn promotion moves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.result">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">result</span></span><a class="headerlink" href="#ChessArena.result" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Winner and reason after the game ends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.job">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">job</span></span><a class="headerlink" href="#ChessArena.job" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Current background computer search.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Future or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -85,7 +514,7 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ChessArena.captures">
 <span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">captures</span></span><a class="headerlink" href="#ChessArena.captures" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Pieces captured by each move, or None.</p>
+<dd><p>Captured piece or None for each move.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list</p>
@@ -116,12 +545,67 @@
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ChessArena.result">
-<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">result</span></span><a class="headerlink" href="#ChessArena.result" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Winner and reason after the game ends.</p>
+<dt class="sig sig-object py" id="ChessArena.last_tick">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">last_tick</span></span><a class="headerlink" href="#ChessArena.last_tick" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Monotonic time of the last clock update.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.animation">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">animation</span></span><a class="headerlink" href="#ChessArena.animation" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Active move, start time, pieces and origin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>tuple or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.job_started">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">job_started</span></span><a class="headerlink" href="#ChessArena.job_started" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Monotonic time at search submission.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.drag">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">drag</span></span><a class="headerlink" href="#ChessArena.drag" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Dragged square, starting position and motion flag.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.MOVE_SECONDS">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">MOVE_SECONDS</span></span><a class="headerlink" href="#ChessArena.MOVE_SECONDS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Seconds per move animation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ChessArena.THINK_SECONDS">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">THINK_SECONDS</span></span><a class="headerlink" href="#ChessArena.THINK_SECONDS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Minimum visible computer thinking time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
 </dd>
 </dl>
 </dd></dl>
@@ -130,6 +614,14 @@
 <dt class="sig sig-object py" id="ChessArena.load_data">
 <span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ChessArena.load_data" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Load saved settings and statistics; validate the settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if data was loaded or no save exists, otherwise False.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -152,7 +644,15 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="ChessArena.save_data">
 <span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">save_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ChessArena.save_data" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Save settings and statistics to JSON; record save errors.</p>
+<dd><p>Save settings and statistics using a temporary sibling file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True on success, otherwise False.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -268,6 +768,9 @@
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int or float</p>
 </dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If depth is negative.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -284,6 +787,29 @@
 </dd>
 <dt class="field-even">Результат<span class="colon">:</span></dt>
 <dd class="field-even"><p>Chosen move, if available.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>chess.Move or None</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the difficulty level is not supported.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ChessArena.computer_result">
+<span class="sig-prename descclassname"><span class="pre">ChessArena.</span></span><span class="sig-name descname"><span class="pre">computer_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">future</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ChessArena.computer_result" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Retrieve a legal background search result or recover from failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>future</strong> (<em>Future</em>) – Completed computer search.</p></li>
+<li><p><strong>position</strong> (<em>chess.Board</em>) – Current position, unchanged by the search.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Legal move, or None if no move is possible.</p>
 </dd>
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>chess.Move or None</p>
@@ -536,6 +1062,12 @@
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em> or </em><em>None</em>) – Command-line arguments, or None to use sys.argv.</p>
 </dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Zero after normal exit, one after an unrecoverable error.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -543,6 +1075,83 @@
 <section id="module-Arena3D">
 <span id="arena3d"></span><h2>Модуль Arena3D<a class="headerlink" href="#module-Arena3D" title="Ссылка на этот заголовок">¶</a></h2>
 <p>Procedural 3D chess models, orthographic camera, and software renderer.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.SIZE">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">SIZE</span></span><a class="headerlink" href="#Arena3D.SIZE" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Board square width in world-to-screen pixels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.LEFT">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">LEFT</span></span><a class="headerlink" href="#Arena3D.LEFT" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Left edge of the board.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.BOTTOM">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">BOTTOM</span></span><a class="headerlink" href="#Arena3D.BOTTOM" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Bottom edge of the board.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.ANGLE">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">ANGLE</span></span><a class="headerlink" href="#Arena3D.ANGLE" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Current camera elevation angle in degrees.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.GOLD">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">GOLD</span></span><a class="headerlink" href="#Arena3D.GOLD" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Decorative gold material color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.IVORY">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">IVORY</span></span><a class="headerlink" href="#Arena3D.IVORY" title="Ссылка на это определение">¶</a></dt>
+<dd><p>White piece material color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Arena3D.EBONY">
+<span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">EBONY</span></span><a class="headerlink" href="#Arena3D.EBONY" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Black piece material color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="Arena3D.camera">
 <span class="sig-prename descclassname"><span class="pre">Arena3D.</span></span><span class="sig-name descname"><span class="pre">camera</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Arena3D.camera" title="Ссылка на это определение">¶</a></dt>
@@ -725,6 +1334,9 @@
 <dt class="field-odd">Тип результата<span class="colon">:</span></dt>
 <dd class="field-odd"><p>tuple</p>
 </dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the symbol is not a chess piece.</p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -871,6 +1483,69 @@
 </dd></dl>
 
 </section>
+<section id="module-translations">
+<span id="translations"></span><h2>Модуль translations<a class="headerlink" href="#module-translations" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Interface translations and right-to-left text rendering.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="translations.LANGUAGES">
+<span class="sig-prename descclassname"><span class="pre">translations.</span></span><span class="sig-name descname"><span class="pre">LANGUAGES</span></span><a class="headerlink" href="#translations.LANGUAGES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Supported language codes and display names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="translations.TRANSLATIONS">
+<span class="sig-prename descclassname"><span class="pre">translations.</span></span><span class="sig-name descname"><span class="pre">TRANSLATIONS</span></span><a class="headerlink" href="#translations.TRANSLATIONS" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Russian and Arabic translations by English key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="translations.translate">
+<span class="sig-prename descclassname"><span class="pre">translations.</span></span><span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#translations.translate" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Return the interface text for the selected language.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>str</em>) – English translation key or literal text.</p></li>
+<li><p><strong>language</strong> (<em>str</em>) – Language code: en, ru or ar.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Translated text, or the original text if no translation exists.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="translations.shaped">
+<span class="sig-prename descclassname"><span class="pre">translations.</span></span><span class="sig-name descname"><span class="pre">shaped</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#translations.shaped" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Prepare Arabic text for correct visual order and joined letters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>str</em>) – Text in logical character order.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Renderable text; non-Arabic text stays unchanged.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -903,6 +1578,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Документация функций</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#module-ChessArena">Модуль ChessArena</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-Arena3D">Модуль Arena3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-translations">Модуль translations</a></li>
 </ul>
 </li>
 </ul>
