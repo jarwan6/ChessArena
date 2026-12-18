@@ -14,3 +14,10 @@
 .. automodule:: Arena3D
    :members:
    :member-order: bysource
+
+Модуль translations
+-------------------
+
+.. automodule:: translations
+   :members:
+   :member-order: bysource

@@ -1,4 +1,14 @@
-"""Procedural 3D chess models, orthographic camera, and software renderer."""
+"""Procedural 3D chess models, orthographic camera, and software renderer.
+
+Attributes:
+    SIZE (int): Board square width in world-to-screen pixels.
+    LEFT (int): Left edge of the board.
+    BOTTOM (int): Bottom edge of the board.
+    ANGLE (int): Current camera elevation angle in degrees.
+    GOLD (tuple): Decorative gold material color.
+    IVORY (tuple): White piece material color.
+    EBONY (tuple): Black piece material color.
+"""
 
 import math
 from functools import lru_cache
@@ -230,7 +240,12 @@ def model(symbol):
 
     Returns:
         tuple: Mesh faces paired with their colors.
+
+    Raises:
+        ValueError: If the symbol is not a chess piece.
     """
+    if len(symbol) != 1 or symbol.lower() not in "pnbrqk":
+        raise ValueError("Unknown chess piece symbol")
     color = IVORY if symbol.isupper() else EBONY
     k = symbol.lower()
     f = []
